@@ -267,3 +267,5 @@ The last column shows the average time taken by each approach to successfully lo
 Analyzing the experimental results, we found that MonkeyRunner performs completely random click operations and cannot efficiently locate the positions of advertisements. On the other hand, MadDroid only improves the click-through rate for the first advertisement and does not consider subsequent actions such as closing the current advertisement and switching pages to find other advertisements. Furthermore, in actual tests, MonkeyRunner and MadDroid often perform poorly when dealing with difficult-to-exit advertisements (e.g., those that disable the back button). Our approach, however, considers and optimizes for these situations.
 
 # RQ: The Structure and Content Features of PTG (Review-B, C)
+
+On the basis of original Table 6, we add the column of _Reference_, which reflects the literature we referred to select the existing features. Notably, _New_ in column _Reference_ means the the newly implemented features.
