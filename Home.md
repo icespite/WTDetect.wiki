@@ -148,8 +148,8 @@ var query = (window._parseQuery = parse)(window.location.search),
         ads_channel = query.ads_channel,
         cookieMap = getCookies(),
         apiUid = cookieMap.api_uid,
-        city = "北京市",
-        province = "北京市",
+        city = "BeiJing",
+        province = "BeiJing",
         modelByRiskControl = "Redmi K30 Pro",
         model = "redmi k30 pro",
         osVersion = "13",
@@ -171,7 +171,6 @@ var query = (window._parseQuery = parse)(window.location.search),
         "city_lvl": "1",
         "city": city,
         "trigger_type": "4",
-        "unfrm_pos_union": "联盟",
         "platform": "android",
         "model_by_risk_control": modelByRiskControl,
         "request_time": "1719321626192",
@@ -189,10 +188,8 @@ var query = (window._parseQuery = parse)(window.location.search),
         "ads_set": "1802624705789956",
         "app_name": "unknown",
         "new_ads_csite": "INVENTORY_UNION_SLOT_REWARDED_VIDEO",
-        "unfrm_pos_l1": "穿山甲激励视频",
         "province_id": "2",
         "ads_id": "1802624651659332",
-        "unfrm_pos_l2": "竖版视频",
         "request_id": "2d2afff9c393479dae5cb8f4d175c4eb",
         "city_id": "52",
         "nsc_ver_type": "6",
@@ -266,6 +263,3 @@ The last column shows the average time taken by each approach to successfully lo
 
 Analyzing the experimental results, we found that MonkeyRunner performs completely random click operations and cannot efficiently locate the positions of advertisements. On the other hand, MadDroid only improves the click-through rate for the first advertisement and does not consider subsequent actions such as closing the current advertisement and switching pages to find other advertisements. Furthermore, in actual tests, MonkeyRunner and MadDroid often perform poorly when dealing with difficult-to-exit advertisements (e.g., those that disable the back button). Our approach, however, considers and optimizes for these situations.
 
-# RQ: The Structure and Content Features of PTG (Review-B, C)
-
-On the basis of original Table 6, we add the column of _Reference_, which reflects the literature we referred to select the existing features. Notably, _New_ in column _Reference_ means the the newly implemented features.
