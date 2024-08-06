@@ -30,14 +30,11 @@ const scriptSrc = 'file:///storage/emulated/0/Android/data/com.justdeveloper.cap
 <script type="text/javascript" src="file:///android_asset/article/js/android.js"></script>
 ```
 
- Overall, the two papers mentioned above rely heavily on the browser as a tool, while WTDetect faces a more complex situation.
+Overall, the two papers mentioned above rely heavily on the browser as a tool, while WTDetect faces a more complex situation.
 
-并且这些广告库也有区别去常规网站的特点，具体阐述在问题3。
-而从分类标记过程来看，我们改进和优化了分类器，不再简单的依赖不可靠的过滤列表，提出了XXX
+Compared to desktop tracking, the third-party websites of these SDKs have unique tracking characteristics. Detailed explanations can be found at: [Differences from Desktop Tracking](https://github.com/icespite/WTDetect/wiki#differences-from-desktop-tracking).
 
-
-
-
+From the classification and tagging process perspective, we have improved and optimized the classifier by moving away from relying solely on unreliable filter lists and proposing a detection method based on static taint propagation.
 
 # Differences from desktop tracking.
 
@@ -268,20 +265,3 @@ We evaluated WTDetect and MonkeyRunner from two dimensions. The first dimension 
 The last column shows the average time taken by each approach to successfully load 10 third-party websites with third-party libraries. In terms of average time, lower values indicate higher efficiency.
 
 Analyzing the experimental results, we found that MonkeyRunner performs completely random click operations and cannot efficiently locate the positions of advertisements. On the other hand, MadDroid only improves the click-through rate for the first advertisement and does not consider subsequent actions such as closing the current advertisement and switching pages to find other advertisements. Furthermore, in actual tests, MonkeyRunner and MadDroid often perform poorly when dealing with difficult-to-exit advertisements (e.g., those that disable the back button). Our approach, however, considers and optimizes for these situations.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
