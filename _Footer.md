@@ -1,6 +1,3 @@
-# RQ: The Structure and Content Features of PTG (Review-B, C)
-On the basis of original Table 6, we add the column of _Reference_, which reflects the literature we referred to select the existing features. Notably, _New_ in column _Reference_ means the the newly implemented features.
-
 **Table 6: The structure features and content features of PTG**
 |Feature Type|Feature Name|Description|Reference|
 |-------|-------|-------|-------|
