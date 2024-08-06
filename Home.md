@@ -10,11 +10,11 @@ In fact, when you visit them directly with a browser, they often don't fully loa
 
 WTDetect fetched (under the body tag is the ad):
 
-![](images/image1.png)
+![](https://github.com/icespite/WTDetect/blob/main/images/image1.png)
 
 Fetched directly with browser access (no content under the body tag):
 
-![](images/image2.png)
+![](https://github.com/icespite/WTDetect/blob/main/images/image2.png)
 
 In other words, the data collection process of the above paper is completely invalid for our research objectives.
 
@@ -235,7 +235,7 @@ var query = (window._parseQuery = parse)(window.location.search),
 
 They can leverage Android's file system to aid in identification by storing the logo persistently or even writing it to a unified directory once the app has gained read/write access.  For example, in two different apk's, uni.UNI81E49D5 and com.qy.androidacts.topwidgets, there is the same third-party library, ksadsdk, and in the cache folder of the corresponding apps, there is a `ksadsdk/cookie` file with exactly the same contents.
 
-![](images/image3.png)
+![](https://github.com/icespite/WTDetect/blob/main/images/image3.png)
 
 ### Carrying fingerprint information in requests
 
@@ -243,15 +243,15 @@ We discovered some third-party libraries that carry the same parameters related 
 
 + APP1：bzjh.three.com
 
-![](images/bzjh.three.com.png)
+![](https://github.com/icespite/WTDetect/blob/main/images/bzjh.three.com.png)
 
 + APP2：com.bjt.qjh
 
-![](images/com.bjt.qjh.png)
+![](https://github.com/icespite/WTDetect/blob/main/images/com.bjt.qjh.png)
 
 + APP3：com.black.taojujuvideo
 
-![](images/com.black.taojujuvideo.png)
+![](https://github.com/icespite/WTDetect/blob/main/images/com.black.taojujuvideo.png)
 
 # Why is Webpage Reconstruction Needed?
 
