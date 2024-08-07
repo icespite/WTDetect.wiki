@@ -1,6 +1,6 @@
 # Why OpenWPM-mobile and WTPatrol are not suitable for the job?
 
-WTDtect's process from data collection to analysis is different from these two. In a nutshell, they are both plugins that magically modify the browser, OpenWPM-mobile to emulate Android as much as possible, and WTPatrol to run directly on Android phones. After that they both flagged potential tracking behaviors through filter lists, and finally there was a large-scale analysis of these sites.
+WTDetect's process from data collection to analysis is different from these two. In a nutshell, they are both plugins that magically modify the browser, OpenWPM-mobile to emulate Android as much as possible, and WTPatrol to run directly on Android phones. After that they both flagged potential tracking behaviors through filter lists, and finally there was a large-scale analysis of these sites.
 
 From the data collection process, they are analyzing the mobile versions of various popular websites, while we are analyzing the web content of third-party libraries in Android. The web here is only formally similar to what they analyze, but in reality it is completely different.
 
@@ -8,17 +8,17 @@ First of all, although the third library for Android can load advertisements thr
 
 In fact, when you visit them directly with a browser, they often don't fully load their dependencies or display ad content and hide their behavior. For example, [https://sf3-fe-tos.pglstatp-toutiao.com/obj/ad-pattern/renderer/675c4f/index.html](https://sf3-fe-tos.pglstatp-toutiao.com/obj/ad-pattern/renderer/675c4f/index.html) is an advertisement html loaded in the TalkingData sdk, and there is no advertisement content when you access it directly through a browser. But WTDetect can catch the advertisement content when the app is running.
 
-WTDetect fetched (under the body tag is the ad):
+Content obtained by WTDetect(under the body tag is the advertisement):
 
 ![](https://github.com/icespite/WTDetect/blob/main/images/image1.png?raw=true)
 
-Fetched directly with browser access (no content under the body tag):
+Content obtained directly with the browser (no ads under the body tag):
 
 ![](https://github.com/icespite/WTDetect/blob/main/images/image2.png?raw=true)
 
 In other words, the data collection process of the above paper is completely invalid for our research objectives.
 
-Furthermore, since they are in the form of third-party libraries in Android, there is no browser as a ready tool, and both OpenWPM-mobile and WTPatrol rely on browser extensions, which means that not only are they not able to collect data in full, but it can even be argued that they are completely unable to cope with current scenarios, let alone collect dynamic information such as API calls. Therefore, it is extremely difficult to recover source files and collect dynamic messages by directly accessing URLs like OpenWPM, our solution is to recover the actual HTML and JS files displayed and executed from the webview at runtime via frida.
+Furthermore, since they are in the form of third-party libraries in Android, there is no browser as a ready tool, and both OpenWPM-mobile and WTPatrol rely on browser extensions, which means that not only are they not able to collect data in full, but it can even be argued that they are completely unable to cope with current scenarios, let alone collect dynamic information such as API calls. Therefore, it is extremely difficult to recover source files and collect dynamic messages by directly accessing URLs like OpenWPM. And although the webview can theoretically be turned on in debug mode, we found in our experiments that it is basically incapable of fetching the content of advertisements. Our solution is to recover the actual HTML and JS files displayed and executed from the webview at runtime via frida.
 
 The third is that our analysis revealed that many third-party libraries take advantage of Android's file-loading format by implementing ad-loaded pages stored in assets or hard-coded and then released into Android system files at runtime and deleted after running. Afterwards the dependencies are loaded through a form similar to the one below, which further leads to openwpm and WTPatrol not being able to properly analyze and load the pages and dependency files.
 
@@ -56,10 +56,9 @@ Both third-party websites and normal websites may collect browser-related inform
 
 + Browser information: browser name, version, UA, etc.
 + OS information: OS name, version, etc.
-+ Device information: screen length, width, resolution, device model, device manufacturer, network type
-+ Language settings, geographic location, UTM parameters, IP address
-+ Performance data: number of js files, number of cached files, etc.
++ Device information: screen length, width, resolution, device model, device manufacturer, network type, etc.
 + Application information: app ID, app name, app installation ID, app package name
++ Language settings, geographic location, UTM parameters, IP address, etc.
 
 e.g. https://lp.pinduoduo.com/poros/h5 
 
@@ -275,8 +274,15 @@ The last column shows the average time taken by each approach to successfully lo
 
 Analyzing the experimental results, we found that MonkeyRunner performs completely random click operations and cannot efficiently locate the positions of advertisements. On the other hand, MadDroid only improves the click-through rate for the first advertisement and does not consider subsequent actions such as closing the current advertisement and switching pages to find other advertisements. Furthermore, in actual tests, MonkeyRunner and MadDroid often perform poorly when dealing with difficult-to-exit advertisements (e.g., those that disable the back button). Our approach, however, considers and optimizes for these situations.
 
-# Table 4: The information of Source API
+## Table 1: The click test coverage and efficiency result
 
+| Tool         | ImageView  | VideoView | ViewFlipper | Effective | Time/s    |
+| ------------ | ---------- | --------- | ----------- | --------- | --------- |
+| MonkeyRunner | 20.89%     | 0.57%     | 2.11%       | 2.04%     | 56.76     |
+| MadDroid     | 30.56%     | 0.72%     | 5.52%       | 2.34%     | 39.39     |
+| **WTDetect** | **38.47%** | **0.84%** | **7.43%**   | **3.03%** | **34.42** |
+
+# Table 4: The information of Source API
 
 After thoroughly researching the fingerprinting methods used in academia and industry, we have summarized 64 candidate features that can be used for fingerprint recognition. Based on the feature values corresponding to these features, and after dimensionality reduction through specific algorithms, a fingerprint corresponding to a browser instance is formed. The aforementioned candidate features are roughly divided into four categories: browser information, system information, hardware information, and Canvas fingerprint.
 
